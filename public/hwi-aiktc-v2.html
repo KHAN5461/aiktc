@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HWI × AIKTC — Hack With India | Student Chapter v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: '#F5F2EB',
+            parchmentSoft: '#EDE8DC',
+            obsidian: '#07070B',
+            ink: '#141414',
+            inkMuted: '#5C574F',
+            crimson: '#B91C1C',
+            crimsonBright: '#DC2626',
+            gold: '#D97706',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(185, 28, 28, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(185, 28, 28, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    html.dark .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(220, 38, 38, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 38, 38, 0.08) 1px, transparent 1px);
+    }
+
+    @keyframes marquee-left {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes marquee-right {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: marquee-left 28s linear infinite;
+    }
+
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: marquee-right 32s linear infinite;
+    }
+
+    .marquee-wrap:hover .animate-marquee-left,
+    .marquee-wrap:hover .animate-marquee-right {
+      animation-play-state: paused;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spot-color, rgba(185, 28, 28, 0.14)),
+        transparent 75%
+      );
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilted-zine {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee-left,
+      .animate-marquee-right {
+        animation: none;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F5F2EB] dark:bg-[#07070B] text-[#141414] dark:text-zinc-100 antialiased selection:bg-[#B91C1C]/20 dark:selection:bg-[#DC2626]/30 selection:text-[#141414] dark:selection:text-white overflow-x-hidden pb-28 transition-colors duration-300">
+  <!-- Preloader -->
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F5F2EB] dark:bg-[#07070B] transition-opacity duration-500">
+    <div class="flex items-center gap-3">
+      <span class="h-3 w-3 rounded-full bg-[#B91C1C] dark:bg-[#DC2626] animate-pulse"></span>
+      <span class="font-mono text-sm font-semibold tracking-widest text-[#141414] dark:text-zinc-100">HWI × AIKTC</span>
+    </div>
+    <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-[#5C574F] dark:text-zinc-400">Loading Chapter Archive v2</p>
+  </div>
+
+  <!-- Top-Edge Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-40 h-[3px] bg-[#141414]/5 dark:bg-white/5">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#D97706] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Ambient Background Layers -->
+  <div class="pointer-events-none fixed inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_38%,transparent_82%)]"></div>
+  <div class="pointer-events-none fixed -top-40 left-1/2 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-[#B91C1C]/10 dark:bg-[#DC2626]/15 blur-[130px]"></div>
+  <div class="pointer-events-none fixed top-1/3 -right-32 h-[360px] w-[360px] rounded-full bg-[#D97706]/10 dark:bg-[#D97706]/10 blur-[120px]"></div>
+
+  <!-- Top Announcement Ribbon -->
+  <div class="relative z-30 bg-[#141414] dark:bg-zinc-900 px-4 py-2 text-center font-mono text-[11px] font-medium tracking-wider text-[#F5F2EB] border-b border-transparent dark:border-zinc-800">
+    Welcome To India's Biggest Hackathon Community 🇮🇳 <span class="mx-2 text-[#D97706]">·</span> <span class="text-[#F5F2EB]/80">HWI × AIKTC Chapter · Cohort 2026–27</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10 border-b border-[#141414]/10 dark:border-zinc-800/80">
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 shadow-sm font-mono text-xs font-semibold tracking-tight text-[#141414] dark:text-white group-hover:border-[#B91C1C] dark:group-hover:border-[#DC2626] transition-colors">
+        H<span class="text-[#B91C1C] dark:text-[#FF476A]">×</span>A
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="text-sm font-bold tracking-tight text-[#141414] dark:text-white">HWI × AIKTC</span>
+        <span class="mt-0.5 font-mono text-[10px] uppercase tracking-widest text-[#5C574F] dark:text-zinc-400">
+          New Panvel · 2026
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#5C574F] dark:text-zinc-400">
+      <a href="#events" class="hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors">Events</a>
+      <a href="#guilds" class="hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors">Guilds</a>
+      <a href="#roadmap" class="hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors">Roadmap</a>
+      <a href="#charter" class="hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors">Charter</a>
+      <a href="#publication" class="hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors">Zine</a>
+      <a href="#chapter" class="hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors">Team</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 text-[#141414] dark:text-zinc-300 hover:border-[#B91C1C] dark:hover:border-[#DC2626] transition-colors cursor-pointer"
+      >
+        <svg id="icon-sun" class="hidden h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="icon-moon" class="h-4 w-4 text-[#141414]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button
+        id="open-verify-header"
+        type="button"
+        class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] dark:hover:border-[#DC2626] hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors cursor-pointer"
+      >
+        Verify Record
+      </button>
+
+      <a
+        href="#guilds"
+        class="inline-flex items-center gap-2 rounded-full bg-[#B91C1C] dark:bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#141414] dark:hover:bg-[#be1134] transition-colors"
+      >
+        Explore Guilds
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-16 lg:px-10 lg:pt-14">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 flex flex-col items-start">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/85 dark:bg-zinc-900/80 px-3.5 py-1.5 backdrop-blur-md">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#DC2626] opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#B91C1C] dark:bg-[#DC2626]"></span>
+          </span>
+          <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#141414] dark:text-zinc-200">
+            Cohort 2026–27 Active · Student Chapter
+          </span>
+        </div>
+
+        <div class="mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-semibold tracking-wide text-[#B91C1C] dark:text-[#FF476A]">
+          <span>HACK WITH INDIA</span>
+          <span class="text-[#5C574F] dark:text-zinc-500">×</span>
+          <span class="text-[#141414] dark:text-zinc-100">Anjuman-I-Islam's Kalsekar Technical Campus</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#141414] dark:text-white">
+          Ship Bold Ideas.<br />
+          <span class="bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#D97706] dark:from-[#DC2626] dark:via-[#FF476A] dark:to-[#F59E0B] bg-clip-text text-transparent">
+            Build With India.
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          A digital home for student builders at
+          <span class="font-semibold text-[#141414] dark:text-zinc-100">AIKTC, New Panvel</span>—organized around focused practice guilds, shipping real software, and maintaining open chapter records.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#guilds"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#B91C1C] dark:bg-[#DC2626] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(185,28,28,0.24)] hover:bg-[#141414] dark:hover:bg-[#be1134] hover:-translate-y-0.5 transition-all"
+          >
+            Explore Practice Guilds
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          <button
+            id="open-verify-hero"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-[#141414]/20 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-3.5 text-sm font-semibold text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] dark:hover:border-[#DC2626] hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors cursor-pointer"
+          >
+            Verify Chapter Record
+          </button>
+        </div>
+
+        <!-- Key Stats Bar -->
+        <div class="mt-12 grid w-full max-w-xl grid-cols-2 sm:grid-cols-4 gap-6 border-t border-[#141414]/12 dark:border-zinc-800 pt-7">
+          <div>
+            <div class="text-2xl font-bold tracking-tight text-[#141414] dark:text-white">4 Guilds</div>
+            <div class="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#5C574F] dark:text-zinc-500">Practice Tracks</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold tracking-tight text-[#141414] dark:text-white">18.99° N</div>
+            <div class="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#5C574F] dark:text-zinc-500">73.12° E</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold tracking-tight text-[#141414] dark:text-white">2026–27</div>
+            <div class="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#5C574F] dark:text-zinc-500">Active Cohort</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold tracking-tight text-[#B91C1C] dark:text-[#FF476A]">AIKTC</div>
+            <div class="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#5C574F] dark:text-zinc-500">New Panvel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Chapter Pass -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-[430px] rounded-[26px] border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB]/95 dark:bg-zinc-900/90 p-6 shadow-[10px_10px_0px_#B91C1C] dark:shadow-[10px_10px_0px_#DC2626] backdrop-blur-xl">
+          <div class="flex items-center justify-between border-b border-[#141414]/12 dark:border-zinc-800 pb-4">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#B91C1C] dark:bg-[#DC2626]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#D97706]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#141414]/70 dark:bg-zinc-500"></span>
+            </div>
+            <span class="font-mono text-[11px] font-medium uppercase tracking-widest text-[#5C574F] dark:text-zinc-400">
+              HWI × AIKTC · PASS #2026
+            </span>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-[#141414]/12 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-950/70 p-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-[#B91C1C] dark:text-[#FF476A]">Host Campus</p>
+                <h2 class="mt-1 text-lg font-bold leading-snug text-[#141414] dark:text-white">
+                  Anjuman-I-Islam's Kalsekar Technical Campus
+                </h2>
+                <p class="mt-1 text-xs text-[#5C574F] dark:text-zinc-400">
+                  Plot 2 &amp; 3, Sector 16, New Panvel, Navi Mumbai
+                </p>
+              </div>
+              <div class="shrink-0 rounded-xl border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB] dark:bg-zinc-900 px-3 py-2 text-center">
+                <div class="font-mono text-[10px] uppercase text-[#5C574F] dark:text-zinc-400">Motto</div>
+                <div class="text-xs font-bold text-[#B91C1C] dark:text-[#FF476A]">BUILD</div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-[#141414]/12 dark:border-zinc-800 bg-[#F5F2EB] dark:bg-zinc-900 p-3.5">
+              <div class="flex items-center justify-between">
+                <span id="card-focus-tag" class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B91C1C] dark:text-[#FF476A]">
+                  01 / SYSTEMS &amp; FULL-STACK
+                </span>
+                <span id="card-focus-stack" class="font-mono text-[10px] text-[#5C574F] dark:text-zinc-400">React · TS · Node</span>
+              </div>
+              <p id="card-focus-desc" class="mt-1.5 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-300">
+                Tech Pirates: Shipping resilient web apps, backend APIs, and open-source campus tools.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Guild Focus Selector -->
+          <div class="mt-5">
+            <div class="mb-2.5 flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#5C574F] dark:text-zinc-400">
+                Inspect Practice Guild
+              </span>
+              <span class="font-mono text-[10px] text-[#B91C1C] dark:text-[#FF476A]">Click to preview</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-guild="0" class="guild-pill rounded-full border border-[#B91C1C] bg-[#B91C1C] px-3 py-1 text-xs font-semibold text-white transition-colors cursor-pointer">
+                Tech Pirates
+              </button>
+              <button type="button" data-guild="1" class="guild-pill rounded-full border border-[#141414]/15 dark:border-zinc-700 bg-[#EDE8DC] dark:bg-zinc-800 px-3 py-1 text-xs font-medium text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] transition-colors cursor-pointer">
+                Neural Forge
+              </button>
+              <button type="button" data-guild="2" class="guild-pill rounded-full border border-[#141414]/15 dark:border-zinc-700 bg-[#EDE8DC] dark:bg-zinc-800 px-3 py-1 text-xs font-medium text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] transition-colors cursor-pointer">
+                Pixel &amp; Motion
+              </button>
+              <button type="button" data-guild="3" class="guild-pill rounded-full border border-[#141414]/15 dark:border-zinc-700 bg-[#EDE8DC] dark:bg-zinc-800 px-3 py-1 text-xs font-medium text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] transition-colors cursor-pointer">
+                Cloud &amp; Cyber
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-between border-t border-[#141414]/12 dark:border-zinc-800 pt-4 text-xs text-[#5C574F] dark:text-zinc-400">
+            <span>Open Chapter · Peer Mentorship</span>
+            <span class="font-mono font-medium text-emerald-700 dark:text-emerald-400">● IN-PERSON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STATS MARQUEE TICKER -->
+  <section class="relative z-10 border-y border-[#141414]/12 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-900/50 py-4 overflow-hidden marquee-wrap">
+    <div class="animate-marquee-left items-center gap-10 font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#141414] dark:text-zinc-200">
+      <span>HACK WITH INDIA</span><span class="text-[#B91C1C] dark:text-[#FF476A]">✦</span>
+      <span>AIKTC NEW PANVEL</span><span class="text-[#D97706]">✦</span>
+      <span>4 PRACTICE GUILDS</span><span class="text-[#B91C1C] dark:text-[#FF476A]">✦</span>
+      <span>1,500+ STUDENT BUILDERS IN NETWORK</span><span class="text-[#D97706]">✦</span>
+      <span>OPEN CHAPTER RECORDS</span><span class="text-[#B91C1C] dark:text-[#FF476A]">✦</span>
+      <span>24H BUILDATHONS &amp; SPRINTS</span><span class="text-[#D97706]">✦</span>
+      <span>HACK WITH INDIA</span><span class="text-[#B91C1C] dark:text-[#FF476A]">✦</span>
+      <span>AIKTC NEW PANVEL</span><span class="text-[#D97706]">✦</span>
+      <span>4 PRACTICE GUILDS</span><span class="text-[#B91C1C] dark:text-[#FF476A]">✦</span>
+      <span>1,500+ STUDENT BUILDERS IN NETWORK</span><span class="text-[#D97706]">✦</span>
+      <span>OPEN CHAPTER RECORDS</span><span class="text-[#B91C1C] dark:text-[#FF476A]">✦</span>
+      <span>24H BUILDATHONS &amp; SPRINTS</span><span class="text-[#D97706]">✦</span>
+    </div>
+  </section>
+
+  <!-- ABOUT & CHAPTER PERKS -->
+  <section id="about" class="relative z-10 mx-auto max-w-7xl px-6 pt-16 pb-10 lg:px-10">
+    <div class="reveal-item grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+          About The Chapter
+        </span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+          Where Campus Curiosity Meets Production Craft.
+        </h2>
+      </div>
+      <div class="lg:col-span-7 space-y-4 text-base leading-relaxed text-[#5C574F] dark:text-zinc-400">
+        <p>
+          <strong class="text-[#141414] dark:text-zinc-100">HWI × AIKTC</strong> bridges Anjuman-I-Islam's Kalsekar Technical Campus with India's largest student hackathon ecosystem. Instead of one-off slideshows, we run peer-led <strong class="text-[#141414] dark:text-zinc-100">Practice Guilds</strong> where students ship real repositories, test ideas under 24-hour sprint constraints, and publish open build logs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="perks" class="relative z-10 mx-auto max-w-7xl px-6 py-8 lg:px-10">
+    <div class="reveal-item grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/55 dark:bg-zinc-900/60 p-6">
+        <div class="font-mono text-xs font-bold text-[#B91C1C] dark:text-[#FF476A]">01 · MENTORSHIP</div>
+        <h3 class="mt-2 text-base font-bold text-[#141414] dark:text-white">Industry &amp; Alumni Reviews</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Weekly code critiques and architecture feedback from past national hackathon winners.</p>
+      </div>
+      <div class="rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/55 dark:bg-zinc-900/60 p-6">
+        <div class="font-mono text-xs font-bold text-[#D97706]">02 · CREDENTIALS</div>
+        <h3 class="mt-2 text-base font-bold text-[#141414] dark:text-white">Verifiable Chapter Records</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Every shipped demo, workshop completion, and squad role is logged in the open chapter ledger.</p>
+      </div>
+      <div class="rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/55 dark:bg-zinc-900/60 p-6">
+        <div class="font-mono text-xs font-bold text-[#B91C1C] dark:text-[#FF476A]">03 · SPRINTS</div>
+        <h3 class="mt-2 text-base font-bold text-[#141414] dark:text-white">National Qualifiers</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Direct campus pathways into Hack With India national hackathons and partner tracks.</p>
+      </div>
+      <div class="rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/55 dark:bg-zinc-900/60 p-6">
+        <div class="font-mono text-xs font-bold text-[#141414] dark:text-zinc-200">04 · COMMUNITY</div>
+        <h3 class="mt-2 text-base font-bold text-[#141414] dark:text-white">Zero Registration Fee</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Open to all AIKTC departments—bring curiosity, a laptop, and willingness to build.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RECENT EVENTS — REFINED RADIAL ARC LIST SHOWCASE -->
+  <section id="events" class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-10">
+    <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+          Chapter Activity
+        </span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+          Recent &amp; Upcoming Events
+        </h2>
+        <div class="mt-2.5 h-1 w-24 rounded-full bg-gradient-to-r from-[#B91C1C] via-[#D97706] to-[#141414] dark:to-zinc-500"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="arc-prev" type="button" aria-label="Previous event" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] dark:hover:border-[#DC2626] hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors cursor-pointer">
+          ←
+        </button>
+        <button id="arc-next" type="button" aria-label="Next event" class="flex h-10 w-10 items-center justify-center rounded-full border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 text-[#141414] dark:text-zinc-200 hover:border-[#B91C1C] dark:hover:border-[#DC2626] hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors cursor-pointer">
+          →
+        </button>
+      </div>
+    </div>
+
+    <div id="arc-container" class="grid items-center gap-10 lg:grid-cols-12 rounded-3xl border border-[#141414]/12 dark:border-zinc-800 bg-[#EDE8DC]/55 dark:bg-zinc-900/60 p-6 sm:p-10">
+      <!-- Left: Scrubbed Event Preview Card -->
+      <div class="lg:col-span-6">
+        <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#141414]/15 dark:border-zinc-700 bg-[#141414] shadow-[8px_8px_0px_rgba(20,20,20,0.08)] dark:shadow-[8px_8px_0px_rgba(220,38,38,0.25)]">
+          <div id="arc-preview-visual" class="absolute inset-0 transition-all duration-300 bg-gradient-to-br from-[#1b0b0e] via-[#141414] to-[#2c1206] flex flex-col justify-between p-6">
+            <div class="flex items-center justify-between">
+              <span id="arc-preview-badge" class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">HWI × AIKTC · ARCHIVE</span>
+              <span id="arc-preview-date" class="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-[#FF476A]">2026–27</span>
+            </div>
+            <div class="my-auto py-4">
+              <div id="arc-preview-code" class="font-mono text-xs text-[#D97706] mb-2">$ hwi-chapter --run sprint</div>
+              <div id="arc-preview-headline" class="font-serif italic text-3xl sm:text-4xl text-[#F5F2EB] leading-tight">
+                Hack With India Ideathon
+              </div>
+            </div>
+            <div class="h-px w-full bg-white/10"></div>
+          </div>
+
+          <div class="relative z-10 flex h-full flex-col justify-end p-6 pointer-events-none">
+            <span id="arc-preview-pill" class="w-fit rounded-full bg-[#B91C1C] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+              FLAGSHIP HACKATHON
+            </span>
+            <h3 id="arc-preview-title" class="mt-2.5 text-xl sm:text-2xl font-bold text-white">
+              Hack With India Ideathon
+            </h3>
+            <p id="arc-preview-meta" class="mt-1 font-mono text-xs text-white/75">
+              Cohort 2026–27 · AIKTC Campus
+            </p>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/15">
+            <div id="arc-progress-bar" class="h-full w-0 bg-[#DC2626] transition-[width] duration-75"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Wheel-Spoke Radial ArcList -->
+      <div class="lg:col-span-6 relative min-h-[290px] flex items-center justify-start overflow-visible pl-2 sm:pl-6">
+        <div id="arc-list-items" class="relative flex flex-col justify-center w-full space-y-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MISSION QUOTE WITH { } CODE BRACES -->
+  <section class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10">
+    <div class="reveal-item relative mx-auto max-w-4xl rounded-3xl border border-[#141414]/12 dark:border-zinc-800 bg-[#EDE8DC]/45 dark:bg-zinc-900/50 px-8 py-14 text-center sm:px-14">
+      <span class="pointer-events-none select-none absolute left-4 top-1/2 -translate-y-1/2 font-mono text-7xl sm:text-8xl font-light text-[#B91C1C]/20 dark:text-[#DC2626]/25">{</span>
+      <span class="pointer-events-none select-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-7xl sm:text-8xl font-light text-[#B91C1C]/20 dark:text-[#DC2626]/25">}</span>
+
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B91C1C] dark:text-[#FF476A]">
+        Chapter Philosophy
+      </p>
+      <blockquote class="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.15] text-[#141414] dark:text-white">
+        “A student chapter shouldn’t just host talks—it should be a <span class="italic text-[#B91C1C] dark:text-[#FF476A]">launch studio</span> where ideas become shipped URLs.”
+      </blockquote>
+      <p class="mt-5 font-mono text-xs text-[#5C574F] dark:text-zinc-400">
+        HWI × AIKTC · Anjuman-I-Islam's Kalsekar Technical Campus
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. PRACTICE GUILDS 4-CARD SPOTLIGHT GRID -->
+  <section id="guilds" class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10">
+    <div class="mb-10">
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+        Practice Guilds
+      </span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+        Four Focused Craft Tracks
+      </h2>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="spotlight-card reveal-item rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB] dark:bg-zinc-900/70 p-6 hover:border-[#B91C1C] dark:hover:border-[#DC2626] hover:-translate-y-1" style="--spot-color: rgba(185, 28, 28, 0.14);">
+        <span class="font-mono text-xs font-bold text-[#B91C1C] dark:text-[#FF476A]">01 / GUILD</span>
+        <h3 class="mt-3 text-xl font-bold text-[#141414] dark:text-white">Tech Pirates</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Systems, full-stack TypeScript, APIs, and open-source campus engineering.</p>
+        <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">React</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Node</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Postgres</span>
+        </div>
+      </article>
+
+      <article class="spotlight-card reveal-item rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB] dark:bg-zinc-900/70 p-6 hover:border-[#D97706] hover:-translate-y-1" style="--spot-color: rgba(217, 119, 6, 0.14);">
+        <span class="font-mono text-xs font-bold text-[#D97706]">02 / GUILD</span>
+        <h3 class="mt-3 text-xl font-bold text-[#141414] dark:text-white">Neural Forge</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Applied AI agents, RAG pipelines, model evaluation, and rapid ML demos.</p>
+        <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Python</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">PyTorch</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">LLM</span>
+        </div>
+      </article>
+
+      <article class="spotlight-card reveal-item rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB] dark:bg-zinc-900/70 p-6 hover:border-[#B91C1C] dark:hover:border-[#DC2626] hover:-translate-y-1" style="--spot-color: rgba(185, 28, 28, 0.14);">
+        <span class="font-mono text-xs font-bold text-[#B91C1C] dark:text-[#FF476A]">03 / GUILD</span>
+        <h3 class="mt-3 text-xl font-bold text-[#141414] dark:text-white">Pixel &amp; Motion</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Product design, design systems, editorial zines, and interactive motion.</p>
+        <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Figma</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Tailwind</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Motion</span>
+        </div>
+      </article>
+
+      <article class="spotlight-card reveal-item rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB] dark:bg-zinc-900/70 p-6 hover:border-[#141414] dark:hover:border-zinc-500 hover:-translate-y-1" style="--spot-color: rgba(120, 120, 120, 0.14);">
+        <span class="font-mono text-xs font-bold text-[#141414] dark:text-zinc-200">04 / GUILD</span>
+        <h3 class="mt-3 text-xl font-bold text-[#141414] dark:text-white">Cloud &amp; Cyber</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">Cloud infrastructure, Docker/CI pipelines, and capture-the-flag security labs.</p>
+        <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">Docker</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">AWS</span>
+          <span class="rounded-full bg-[#EDE8DC] dark:bg-zinc-800 px-2.5 py-1 text-[#141414] dark:text-zinc-300">CTF</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. NEW: CHAPTER TIMELINE / SEMESTER ROADMAP -->
+  <section id="roadmap" class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10">
+    <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+          Semester Roadmap · 2026–27
+        </span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+          From Orientation to Flagship Hackathon
+        </h2>
+      </div>
+      <span class="font-mono text-xs text-[#5C574F] dark:text-zinc-400">
+        4-Phase Builder Progression
+      </span>
+    </div>
+
+    <div class="reveal-item relative grid gap-6 md:grid-cols-4">
+      <!-- Connector Line on Desktop -->
+      <div class="pointer-events-none hidden md:block absolute top-9 left-8 right-8 h-px bg-[#141414]/15 dark:bg-zinc-800"></div>
+
+      <div class="relative rounded-2xl border border-[#B91C1C]/40 dark:border-[#DC2626]/50 bg-[#EDE8DC]/75 dark:bg-zinc-900/80 p-6">
+        <div class="flex items-center justify-between">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#B91C1C] dark:bg-[#DC2626] font-mono text-xs font-bold text-white">01</span>
+          <span class="rounded-full bg-emerald-600/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">ACTIVE</span>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Orientation</h3>
+        <p class="mt-1 font-mono text-[11px] text-[#5C574F] dark:text-zinc-400">Month 01 · Onboarding</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Chapter kickoff at AIKTC Auditorium, guild selection, GitHub setup, and squad formation.
+        </p>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/45 dark:bg-zinc-900/50 p-6">
+        <div class="flex items-center justify-between">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/20 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-xs font-bold text-[#141414] dark:text-zinc-200">02</span>
+          <span class="rounded-full bg-[#D97706]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#D97706]">NEXT UP</span>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Ideathon</h3>
+        <p class="mt-1 font-mono text-[11px] text-[#5C574F] dark:text-zinc-400">Month 02 · Problem Discovery</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          48-hour problem pitch challenge—teams validate campus &amp; civic ideas with faculty and alumni mentors.
+        </p>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/45 dark:bg-zinc-900/50 p-6">
+        <div class="flex items-center justify-between">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/20 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-xs font-bold text-[#141414] dark:text-zinc-200">03</span>
+          <span class="rounded-full bg-[#141414]/10 dark:bg-zinc-800 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#5C574F] dark:text-zinc-400">PLANNED</span>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Guild Sprints</h3>
+        <p class="mt-1 font-mono text-[11px] text-[#5C574F] dark:text-zinc-400">Months 03–04 · Weekly Labs</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Hands-on weekend buildathons across all 4 guilds: full-stack APIs, AI agents, UI systems, and cloud deploy.
+        </p>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/45 dark:bg-zinc-900/50 p-6">
+        <div class="flex items-center justify-between">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/20 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-xs font-bold text-[#B91C1C] dark:text-[#FF476A]">04</span>
+          <span class="rounded-full bg-[#B91C1C]/15 dark:bg-[#DC2626]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B91C1C] dark:text-[#FF476A]">FINALE</span>
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Flagship Hackathon</h3>
+        <p class="mt-1 font-mono text-[11px] text-[#5C574F] dark:text-zinc-400">Month 05 · 36-Hour Sprint</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          HWI × AIKTC National Hackathon—live judging, open demo day, prizes, and verified chapter records.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. VISION WIREFRAME BAND & MISSION PILLS -->
+  <section id="charter" class="relative z-10 my-10 border-y border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/40 dark:bg-zinc-900/40">
+    <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+            Open Charter
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+            Built in the Open.<br />Verified by Shipping.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#5C574F] dark:text-zinc-400">
+            Our chapter charter keeps every guild accountable: public demo links, peer code reviews, and verifiable member records.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rounded-full border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-900 px-3.5 py-1.5 font-mono text-xs text-[#141414] dark:text-zinc-200">Open Demos</span>
+            <span class="rounded-full border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-900 px-3.5 py-1.5 font-mono text-xs text-[#141414] dark:text-zinc-200">Peer Mentors</span>
+            <span class="rounded-full border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-900 px-3.5 py-1.5 font-mono text-xs text-[#141414] dark:text-zinc-200">Zero Gatekeeping</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-dashed border-[#141414]/25 dark:border-zinc-700 bg-[#F5F2EB]/80 dark:bg-zinc-950/70 p-6 font-mono text-xs">
+            <div class="flex items-center justify-between text-[#5C574F] dark:text-zinc-400 border-b border-[#141414]/10 dark:border-zinc-800 pb-3">
+              <span>CHARTER.JSON · AIKTC-2026</span>
+              <span class="text-[#B91C1C] dark:text-[#FF476A]">READ-ONLY</span>
+            </div>
+            <pre class="mt-4 overflow-x-auto leading-relaxed text-[#141414] dark:text-zinc-300"><code>{
+  "chapter": "HWI x AIKTC",
+  "campus": "Anjuman-I-Islam's Kalsekar Technical Campus",
+  "location": "New Panvel, Navi Mumbai",
+  "guilds": ["Tech Pirates", "Neural Forge", "Pixel & Motion", "Cloud & Cyber"],
+  "recordVerification": true
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PUBLICATION / ANNUAL ZINE SHELF (3D TILTED CARD) -->
+  <section id="publication" class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-10">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+          Chapter Publication
+        </span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+          The Annual Builder Zine
+        </h2>
+        <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Every cohort documents its architecture breakdowns, post-mortems, and winning hackathon playbooks in our annual field-notes zine. Click the zine card to preview the issue contents.
+        </p>
+      </div>
+      <div class="lg:col-span-6 flex justify-center">
+        <div
+          id="zine-tilt-card"
+          role="button"
+          tabindex="0"
+          class="tilted-zine w-full max-w-[360px] cursor-pointer rounded-3xl border border-[#141414]/20 dark:border-zinc-700 bg-[#141414] dark:bg-zinc-900 p-7 text-[#F5F2EB] shadow-[12px_12px_0px_#B91C1C] dark:shadow-[12px_12px_0px_#DC2626]"
+        >
+          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+            <span>ISSUE 01 · 2026–27</span>
+            <span class="text-[#D97706]">PREVIEW ↗</span>
+          </div>
+          <h3 class="mt-8 font-serif italic text-4xl leading-none text-white">
+            Builder<br />Field Notes
+          </h3>
+          <p class="mt-4 text-xs leading-relaxed text-zinc-400">
+            Architecture playbooks, hackathon post-mortems, and AIKTC student showcases.
+          </p>
+          <div class="mt-8 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] text-[#FF476A]">
+            <span>HWI × AIKTC PRESS</span>
+            <span>OPEN PDF →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CHAPTER LEADERSHIP, GUILD LEADS & TEAM MEMBER LIST BLANK SECTION -->
+  <section id="chapter" class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10">
+    <div class="mb-10 flex flex-col items-start">
+      <span class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#141414] dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-900 px-3.5 py-1 font-mono text-xs font-semibold text-[#141414] dark:text-zinc-200">
+        &lt; &gt; HWI × AIKTC · 2026–27 Cohort
+      </span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+        Meet the chapter <span class="text-[#B91C1C] dark:text-[#FF476A]">roles</span>
+      </h2>
+    </div>
+
+    <!-- Guild Leads 4-Column Grid -->
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-900/70 p-6 pt-8">
+        <span class="absolute -top-3 right-4 rounded-full bg-[#141414] dark:bg-zinc-800 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F5F2EB]">
+          TECH PIRATES LEAD
+        </span>
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-lg font-bold text-[#B91C1C] dark:text-[#FF476A]">
+          TP
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Systems &amp; Full-Stack</h3>
+        <p class="mt-1 font-mono text-xs text-[#5C574F] dark:text-zinc-400">Guild Lead · AIKTC</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Guides architecture reviews, open-source sprints, and production web engineering workshops.
+        </p>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-900/70 p-6 pt-8">
+        <span class="absolute -top-3 right-4 rounded-full bg-[#141414] dark:bg-zinc-800 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F5F2EB]">
+          NEURAL FORGE LEAD
+        </span>
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-lg font-bold text-[#D97706]">
+          NF
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">AI &amp; Data Science</h3>
+        <p class="mt-1 font-mono text-xs text-[#5C574F] dark:text-zinc-400">Guild Lead · AIKTC</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Leads applied ML study jams, LLM evaluation labs, and hackathon prototyping sessions.
+        </p>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-900/70 p-6 pt-8">
+        <span class="absolute -top-3 right-4 rounded-full bg-[#141414] dark:bg-zinc-800 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F5F2EB]">
+          PIXEL &amp; MOTION LEAD
+        </span>
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-lg font-bold text-[#B91C1C] dark:text-[#FF476A]">
+          PM
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Design &amp; Motion</h3>
+        <p class="mt-1 font-mono text-xs text-[#5C574F] dark:text-zinc-400">Guild Lead · AIKTC</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Directs the chapter parchment design system, annual zine layout, and motion prototypes.
+        </p>
+      </div>
+
+      <div class="relative rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-900/70 p-6 pt-8">
+        <span class="absolute -top-3 right-4 rounded-full bg-[#141414] dark:bg-zinc-800 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F5F2EB]">
+          CLOUD &amp; CYBER LEAD
+        </span>
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-[#141414]/15 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-950 font-mono text-lg font-bold text-[#141414] dark:text-zinc-200">
+          CC
+        </div>
+        <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Infra &amp; Security</h3>
+        <p class="mt-1 font-mono text-xs text-[#5C574F] dark:text-zinc-400">Guild Lead · AIKTC</p>
+        <p class="mt-3 text-xs leading-relaxed text-[#5C574F] dark:text-zinc-400">
+          Organizes cloud deployment clinics, containerization labs, and security CTF nights.
+        </p>
+      </div>
+    </div>
+
+    <!-- TEAM MEMBER LIST BLANK SECTION (Placeholder Roster Grid) -->
+    <div class="mt-16 pt-12 border-t border-[#141414]/12 dark:border-zinc-800">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">
+            Core Team Roster
+          </span>
+          <h3 class="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+            Team Members
+          </h3>
+        </div>
+        <span class="inline-flex w-fit items-center gap-2 rounded-full border border-[#B91C1C]/30 dark:border-[#DC2626]/40 bg-[#B91C1C]/10 dark:bg-[#DC2626]/15 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B91C1C] dark:text-[#FF476A]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#B91C1C] dark:bg-[#FF476A] animate-pulse"></span>
+          Cohort '26–27 Announcing Soon
+        </span>
+      </div>
+
+      <div id="team-blank-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Populated cleanly with 8 blank placeholder member slots via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. SOCIAL MEDIA OPPOSING MARQUEES -->
+  <section id="socials" class="relative z-10 py-16 overflow-hidden">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10 mb-8">
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">Connect</span>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-[#141414] dark:text-white">Chapter Channels</h2>
+    </div>
+    <div class="marquee-wrap space-y-4">
+      <div class="animate-marquee-left gap-4">
+        <button type="button" data-social="Discord" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">DISCORD · HWI × AIKTC</button>
+        <button type="button" data-social="GitHub" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">GITHUB · OPEN REPOS</button>
+        <button type="button" data-social="LinkedIn" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">LINKEDIN · CHAPTER UPDATES</button>
+        <button type="button" data-social="Instagram" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">INSTAGRAM · @HWI.AIKTC</button>
+        <button type="button" data-social="Discord" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">DISCORD · HWI × AIKTC</button>
+        <button type="button" data-social="GitHub" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">GITHUB · OPEN REPOS</button>
+        <button type="button" data-social="LinkedIn" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">LINKEDIN · CHAPTER UPDATES</button>
+        <button type="button" data-social="Instagram" class="social-card rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-900 px-6 py-4 font-mono text-xs font-semibold hover:border-[#B91C1C] transition-colors cursor-pointer">INSTAGRAM · @HWI.AIKTC</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="relative z-10 mx-auto max-w-5xl px-6 py-16 lg:px-10">
+    <div class="mb-8 text-center">
+      <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#B91C1C] dark:text-[#FF476A]">FAQ</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">Common Questions</h2>
+    </div>
+    <div id="faq-list" class="space-y-3"></div>
+  </section>
+
+  <!-- OVERSIZED WORDMARK FOOTER -->
+  <footer class="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-8 lg:px-10 border-t border-[#141414]/12 dark:border-zinc-800">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#5C574F] dark:text-zinc-400">
+      <span>HWI × AIKTC · Anjuman-I-Islam's Kalsekar Technical Campus</span>
+      <span>Cohort 2026–27 · New Panvel</span>
+    </div>
+    <div class="mt-8 select-none text-center font-extrabold tracking-[-0.05em] text-[13vw] leading-[0.85] text-[#141414]/10 dark:text-white/5">
+      HWI×AIKTC
+    </div>
+  </footer>
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <nav aria-label="Section dock" class="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 flex items-center gap-1 rounded-full border border-[#141414]/15 dark:border-zinc-800 bg-[#F5F2EB]/90 dark:bg-zinc-900/90 px-2.5 py-1.5 shadow-lg backdrop-blur-md font-mono text-[11px]">
+    <a href="#home" data-dock="home" class="dock-link rounded-full bg-[#B91C1C] px-3 py-1.5 font-semibold text-white transition-colors">Home</a>
+    <a href="#events" data-dock="events" class="dock-link rounded-full px-3 py-1.5 text-[#5C574F] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white transition-colors">Events</a>
+    <a href="#guilds" data-dock="guilds" class="dock-link rounded-full px-3 py-1.5 text-[#5C574F] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white transition-colors">Guilds</a>
+    <a href="#roadmap" data-dock="roadmap" class="dock-link rounded-full px-3 py-1.5 text-[#5C574F] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white transition-colors">Roadmap</a>
+    <a href="#chapter" data-dock="chapter" class="dock-link rounded-full px-3 py-1.5 text-[#5C574F] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white transition-colors">Team</a>
+  </nav>
+
+  <!-- VERIFY RECORD MODAL -->
+  <div id="verify-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#141414]/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-[#141414]/20 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-900 p-6 shadow-[10px_10px_0px_#B91C1C]">
+      <div class="flex items-center justify-between border-b border-[#141414]/12 dark:border-zinc-800 pb-3">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#FF476A]">Open Chapter Records</span>
+        <button id="close-verify" type="button" class="text-sm font-bold text-[#5C574F] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white cursor-pointer">✕</button>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-[#141414] dark:text-white">Verify Member or Event Pass</h3>
+      <p class="mt-1 text-xs text-[#5C574F] dark:text-zinc-400">Try sample IDs: <code class="font-mono text-[#B91C1C] dark:text-[#FF476A]">HWI-2026-001</code> or <code class="font-mono text-[#B91C1C] dark:text-[#FF476A]">AIKTC-TP-04</code></p>
+      <div class="mt-4 flex gap-2">
+        <input id="verify-input" type="text" placeholder="Enter Record ID..." class="flex-1 rounded-xl border border-[#141414]/20 dark:border-zinc-700 bg-[#EDE8DC] dark:bg-zinc-950 px-3.5 py-2 font-mono text-xs text-[#141414] dark:text-white focus:border-[#B91C1C] focus:outline-none" />
+        <button id="verify-submit" type="button" class="rounded-xl bg-[#B91C1C] dark:bg-[#DC2626] px-4 py-2 text-xs font-semibold text-white hover:bg-[#141414] transition-colors cursor-pointer">Check</button>
+      </div>
+      <div id="verify-result" class="mt-4 hidden rounded-xl border border-[#141414]/12 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-950 p-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE ZINE PREVIEW MODAL -->
+  <div id="zine-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#141414]/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-[#141414]/20 dark:border-zinc-700 bg-[#F5F2EB] dark:bg-zinc-900 p-6 shadow-[10px_10px_0px_#141414] dark:shadow-[10px_10px_0px_#DC2626]">
+      <div class="flex items-center justify-between border-b border-[#141414]/12 dark:border-zinc-800 pb-3">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#FF476A]">Annual Zine · 2026–27</span>
+        <button id="close-zine" type="button" class="text-sm font-bold text-[#5C574F] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white cursor-pointer">✕</button>
+      </div>
+      <h3 class="mt-4 text-xl font-bold text-[#141414] dark:text-white">HWI × AIKTC Builder Field Notes</h3>
+      <ul class="mt-4 space-y-2.5 text-xs text-[#141414] dark:text-zinc-200">
+        <li class="rounded-lg bg-[#EDE8DC] dark:bg-zinc-800 p-2.5"><strong class="font-mono text-[#B91C1C] dark:text-[#FF476A]">01.</strong> Designing Resilient Campus Tools in React &amp; TS</li>
+        <li class="rounded-lg bg-[#EDE8DC] dark:bg-zinc-800 p-2.5"><strong class="font-mono text-[#D97706]">02.</strong> 24-Hour Hackathon Architecture Playbook</li>
+        <li class="rounded-lg bg-[#EDE8DC] dark:bg-zinc-800 p-2.5"><strong class="font-mono text-[#141414] dark:text-zinc-300">03.</strong> Open Chapter Records &amp; Guild Charter</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-6 right-6 z-50 rounded-lg bg-[#141414] dark:bg-zinc-800 px-4 py-2.5 font-mono text-xs text-[#F5F2EB] opacity-0 pointer-events-none transition-opacity duration-200">
+    Notification
+  </div>
+
+  <script>
+    // Preloader dismissal
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('opacity-0', 'pointer-events-none');
+      }, 300);
+    });
+
+    // Dual-theme Toggle (Parchment Light Default <-> Obsidian Dark)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+
+    function syncThemeIcons() {
+      const isDark = htmlEl.classList.contains('dark');
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      syncThemeIcons();
+    });
+    syncThemeIcons();
+
+    // Top Scroll Progress Bar & Active Dock Highlight
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    const dockLinks = document.querySelectorAll('.dock-link');
+    const sections = ['home', 'events', 'guilds', 'roadmap', 'chapter'];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          dockLinks.forEach((link) => {
+            if (link.dataset.dock === id) {
+              link.classList.add('bg-[#B91C1C]', 'text-white', 'font-semibold');
+              link.classList.remove('text-[#5C574F]', 'dark:text-zinc-400');
+            } else {
+              link.classList.remove('bg-[#B91C1C]', 'text-white', 'font-semibold');
+              link.classList.add('text-[#5C574F]', 'dark:text-zinc-400');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    // Scroll Reveal Observer
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal-item').forEach((el) => revealObs.observe(el));
+
+    // Hero Guild Pass Selector
+    const GUILDS = [
+      { tag: '01 / SYSTEMS & FULL-STACK', stack: 'React · TS · Node', desc: 'Tech Pirates: Shipping resilient web apps, backend APIs, and open-source campus tools.' },
+      { tag: '02 / AI & DATA SCIENCE', stack: 'Python · PyTorch · RAG', desc: 'Neural Forge: Applied machine learning, LLM workflows, and rapid hackathon prototyping.' },
+      { tag: '03 / DESIGN & MOTION', stack: 'Figma · GSAP · Tailwind', desc: 'Pixel & Motion: Interface systems, editorial storytelling, and interactive frontend craft.' },
+      { tag: '04 / INFRA & SECURITY', stack: 'Docker · AWS · Linux', desc: 'Cloud & Cyber: DevOps pipelines, capture-the-flag challenges, and cloud architecture.' }
+    ];
+    document.querySelectorAll('.guild-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = GUILDS[parseInt(btn.dataset.guild, 10)];
+        document.getElementById('card-focus-tag').textContent = g.tag;
+        document.getElementById('card-focus-stack').textContent = g.stack;
+        document.getElementById('card-focus-desc').textContent = g.desc;
+        document.querySelectorAll('.guild-pill').forEach((p) => {
+          p.classList.remove('bg-[#B91C1C]', 'text-white', 'border-[#B91C1C]');
+          p.classList.add('bg-[#EDE8DC]', 'dark:bg-zinc-800', 'text-[#141414]', 'dark:text-zinc-200', 'border-[#141414]/15', 'dark:border-zinc-700');
+        });
+        btn.classList.remove('bg-[#EDE8DC]', 'dark:bg-zinc-800', 'text-[#141414]', 'dark:text-zinc-200', 'border-[#141414]/15', 'dark:border-zinc-700');
+        btn.classList.add('bg-[#B91C1C]', 'text-white', 'border-[#B91C1C]');
+      });
+    });
+
+    // Refined Wheel-Spoke Radial Arc List Events Showcase
+    const EVENTS = [
+      { title: 'Hack With India Ideathon', pill: 'FLAGSHIP HACKATHON', meta: 'Cohort 2026–27 · AIKTC Campus', cmd: '$ hwi-chapter --run ideathon' },
+      { title: 'Systems & Full-Stack Jam', pill: 'TECH PIRATES', meta: 'React · TypeScript · Open Source', cmd: '$ hwi-guild --track systems' },
+      { title: 'Neural Forge AI Sprint', pill: 'NEURAL FORGE', meta: 'Applied ML · Rapid Prototyping', cmd: '$ hwi-guild --track neural-forge' },
+      { title: 'Open Records & Demo Day', pill: 'CHAPTER SHOWCASE', meta: 'Live Shipped Projects · New Panvel', cmd: '$ hwi-ledger --verify all' }
+    ];
+    let arcIndex = 0;
+    let arcProgress = 0;
+    const arcListEl = document.getElementById('arc-list-items');
+    const arcTitleEl = document.getElementById('arc-preview-title');
+    const arcHeadlineEl = document.getElementById('arc-preview-headline');
+    const arcCodeEl = document.getElementById('arc-preview-code');
+    const arcPillEl = document.getElementById('arc-preview-pill');
+    const arcMetaEl = document.getElementById('arc-preview-meta');
+    const arcVisualEl = document.getElementById('arc-preview-visual');
+    const arcProgressEl = document.getElementById('arc-progress-bar');
+
+    function renderArcList() {
+      arcListEl.innerHTML = '';
+      const spacing = 56;
+      const stepRad = 0.21;
+      const radius = spacing / stepRad;
+
+      EVENTS.forEach((ev, idx) => {
+        const offset = idx - arcIndex;
+        const abs = Math.abs(offset);
+        const theta = offset * stepRad;
+        const arcX = radius * (Math.cos(theta) - 1);
+        const rot = (theta * 180) / Math.PI;
+        const opacity = Math.max(0.35, 1 - abs * 0.24);
+        const scale = Math.max(0.84, 1 - abs * 0.06);
+        const isActive = idx === arcIndex;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flex items-center gap-3 text-left transition-all duration-300 cursor-pointer py-1 origin-left';
+        btn.style.transform = `translate3d(${20 + arcX}px, 0, 0) rotate(${rot.toFixed(2)}deg) scale(${scale})`;
+        btn.style.opacity = opacity;
+        btn.innerHTML = `
+          <span class="font-mono text-sm ${isActive ? 'text-[#B91C1C] dark:text-[#FF476A] opacity-100' : 'opacity-0'}">&gt;</span>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${isActive ? 'text-[#B91C1C] dark:text-[#FF476A]' : 'text-[#5C574F] dark:text-zinc-500 hover:text-[#141414] dark:hover:text-zinc-200'}">${ev.title}</div>
+            ${isActive ? `<div class="font-mono text-[11px] uppercase tracking-wider text-[#5C574F] dark:text-zinc-400 mt-0.5">${ev.meta}</div>` : ''}
+          </div>
+        `;
+        btn.addEventListener('click', () => selectArcEvent(idx));
+        arcListEl.appendChild(btn);
+      });
+    }
+
+    function selectArcEvent(idx) {
+      arcIndex = (idx + EVENTS.length) % EVENTS.length;
+      arcProgress = 0;
+      const ev = EVENTS[arcIndex];
+      arcVisualEl.style.filter = 'blur(8px)';
+      setTimeout(() => {
+        arcTitleEl.textContent = ev.title;
+        arcHeadlineEl.textContent = ev.title;
+        arcCodeEl.textContent = ev.cmd;
+        arcPillEl.textContent = ev.pill;
+        arcMetaEl.textContent = ev.meta;
+        arcVisualEl.style.filter = 'blur(0px)';
+      }, 150);
+      renderArcList();
+    }
+
+    document.getElementById('arc-prev').addEventListener('click', () => selectArcEvent(arcIndex - 1));
+    document.getElementById('arc-next').addEventListener('click', () => selectArcEvent(arcIndex + 1));
+    renderArcList();
+
+    setInterval(() => {
+      arcProgress += 2;
+      if (arcProgress >= 100) {
+        selectArcEvent(arcIndex + 1);
+      } else {
+        arcProgressEl.style.width = `${arcProgress}%`;
+      }
+    }, 80);
+
+    // Populate Team Member List Blank Section (8 clean placeholder slots)
+    const teamBlankGrid = document.getElementById('team-blank-grid');
+    const PLACEHOLDER_SLOTS = [
+      'Slot 01 · Core Lead',
+      'Slot 02 · Tech Team',
+      'Slot 03 · AI & ML',
+      'Slot 04 · Design',
+      'Slot 05 · Cloud & Ops',
+      'Slot 06 · Community',
+      'Slot 07 · Events',
+      'Slot 08 · Media & PR'
+    ];
+    PLACEHOLDER_SLOTS.forEach((slotLabel) => {
+      const card = document.createElement('article');
+      card.className = 'flex flex-col rounded-[22px] border border-dashed border-[#141414]/25 dark:border-zinc-700 bg-[#F5F2EB]/60 dark:bg-zinc-900/40 p-4 transition-colors hover:border-[#B91C1C]/60 dark:hover:border-[#DC2626]/60';
+      card.innerHTML = `
+        <div class="mb-3.5 flex h-[170px] w-full flex-col items-center justify-center rounded-[14px] border border-dashed border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-950/60">
+          <svg class="h-10 w-10 text-[#5C574F]/50 dark:text-zinc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path>
+          </svg>
+          <span class="mt-2 font-mono text-[10px] uppercase tracking-widest text-[#5C574F]/70 dark:text-zinc-500">Portrait TBD</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B91C1C] dark:text-[#FF476A]">${slotLabel}</span>
+          <div class="mt-1.5 h-5 w-3/4 rounded-md bg-[#141414]/10 dark:bg-zinc-800"></div>
+          <div class="mt-2 h-3 w-1/2 rounded bg-[#141414]/8 dark:bg-zinc-800/70"></div>
+          <div class="mt-4 flex items-center gap-2 pt-1">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-[#141414]/20 dark:border-zinc-700 font-mono text-[10px] text-[#5C574F] dark:text-zinc-500">GH</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-[#141414]/20 dark:border-zinc-700 font-mono text-[10px] text-[#5C574F] dark:text-zinc-500">IN</span>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-[#141414]/20 dark:border-zinc-700 font-mono text-[10px] text-[#5C574F] dark:text-zinc-500">@</span>
+          </div>
+        </div>
+      `;
+      teamBlankGrid.appendChild(card);
+    });
+
+    // Spotlight Cards Cursor Tracking
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3D Tilted Zine Card
+    const zineCard = document.getElementById('zine-tilt-card');
+    zineCard.addEventListener('mousemove', (e) => {
+      const rect = zineCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      zineCard.style.transform = `perspective(800px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.02)`;
+    });
+    zineCard.addEventListener('mouseleave', () => {
+      zineCard.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+
+    // Modals & Toast
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    document.querySelectorAll('.social-card').forEach((c) => {
+      c.addEventListener('click', () => showToast(`Opening ${c.dataset.social}`));
+    });
+
+    const verifyModal = document.getElementById('verify-modal');
+    const openVerify = () => { verifyModal.classList.remove('hidden'); verifyModal.classList.add('flex'); };
+    const closeVerify = () => { verifyModal.classList.add('hidden'); verifyModal.classList.remove('flex'); };
+    document.getElementById('open-verify-header').addEventListener('click', openVerify);
+    document.getElementById('open-verify-hero').addEventListener('click', openVerify);
+    document.getElementById('close-verify').addEventListener('click', closeVerify);
+
+    const RECORDS = {
+      'HWI-2026-001': 'Verified · Cohort 2026–27 Chapter Charter Pass · Active',
+      'AIKTC-TP-04': 'Verified · Tech Pirates Practice Guild · New Panvel'
+    };
+    document.getElementById('verify-submit').addEventListener('click', () => {
+      const val = document.getElementById('verify-input').value.trim().toUpperCase();
+      const resEl = document.getElementById('verify-result');
+      resEl.classList.remove('hidden');
+      if (RECORDS[val]) {
+        resEl.textContent = `✓ ${RECORDS[val]}`;
+        resEl.className = 'mt-4 rounded-xl border border-[#B91C1C]/30 bg-[#EDE8DC] dark:bg-zinc-950 p-3 text-xs font-medium text-[#B91C1C] dark:text-[#FF476A]';
+      } else {
+        resEl.textContent = 'Record not found. Try HWI-2026-001 or AIKTC-TP-04.';
+        resEl.className = 'mt-4 rounded-xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC] dark:bg-zinc-950 p-3 text-xs text-[#5C574F] dark:text-zinc-400';
+      }
+    });
+
+    const zineModal = document.getElementById('zine-modal');
+    zineCard.addEventListener('click', () => { zineModal.classList.remove('hidden'); zineModal.classList.add('flex'); });
+    document.getElementById('close-zine').addEventListener('click', () => { zineModal.classList.add('hidden'); zineModal.classList.remove('flex'); });
+
+    // FAQ Accordion
+    const FAQS = [
+      { q: 'What is Build with India?', a: 'Build with India is HackWithIndia’s flagship national hackathon and builder initiative connecting students, developers, and designers to ship real-world solutions.' },
+      { q: 'When and Where will Build with India take place?', a: 'Events run across campus chapters and partner hubs pan-India, with HWI × AIKTC hosting local sprints and qualifiers at AIKTC, New Panvel.' },
+      { q: 'Who Can Participate in Build with India?', a: 'Students, developers, designers, and founders of all skill levels—from first-year coders to experienced hackathon builders—can participate.' },
+      { q: 'Is there a Registration Fee?', a: 'No. HackWithIndia community hackathons and campus chapter sessions are free for student participants.' },
+      { q: 'Where can I Ask Questions or Discuss the Event?', a: 'Join the official HackWithIndia Discord server or HWI × AIKTC chapter channels linked in the Chapter Channels section.' }
+    ];
+    const faqListEl = document.getElementById('faq-list');
+    FAQS.forEach((item, i) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'rounded-2xl border border-[#141414]/15 dark:border-zinc-800 bg-[#EDE8DC]/60 dark:bg-zinc-900/60 overflow-hidden';
+      wrap.innerHTML = `
+        <button type="button" class="faq-toggle flex w-full items-center justify-between px-5 py-4 text-left font-semibold text-sm sm:text-base text-[#141414] dark:text-zinc-100 hover:text-[#B91C1C] dark:hover:text-[#FF476A] transition-colors cursor-pointer">
+          <span><span class="mr-2.5 font-mono text-xs text-[#B91C1C] dark:text-[#FF476A]">${String(i + 1).padStart(2, '0')}</span>${item.q}</span>
+          <span class="faq-icon font-mono text-lg text-[#B91C1C] dark:text-[#FF476A]">+</span>
+        </button>
+        <div class="faq-body hidden border-t border-[#141414]/10 dark:border-zinc-800 px-5 py-4 text-sm leading-relaxed text-[#5C574F] dark:text-zinc-400">${item.a}</div>
+      `;
+      const btn = wrap.querySelector('.faq-toggle');
+      const body = wrap.querySelector('.faq-body');
+      const icon = wrap.querySelector('.faq-icon');
+      btn.addEventListener('click', () => {
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', isOpen);
+        icon.textContent = isOpen ? '+' : '−';
+      });
+      faqListEl.appendChild(wrap);
+    });
+  </script>
+</body>
+</html>
