@@ -32,7 +32,7 @@ export const ChapterLedgerFooter: React.FC<ChapterLedgerFooterProps> = ({
   return (
     <>
       {/* 05 · FAQ & Record Verification */}
-      <section id="ledger" className="relative z-10 mx-auto max-w-5xl px-6 py-24 lg:px-10">
+      <section id="ledger" className="relative z-10 mx-auto max-w-6xl px-6 py-24 lg:px-10">
         <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#DC143C] dark:text-[#FF476A]">
@@ -88,7 +88,7 @@ export const ChapterLedgerFooter: React.FC<ChapterLedgerFooterProps> = ({
       </section>
 
       {/* Oversized Wordmark Footer */}
-      <footer className="relative z-10 mx-auto max-w-7xl border-t border-slate-200 dark:border-zinc-800 px-6 pt-12 pb-10 lg:px-10">
+      <footer className="relative z-10 mx-auto max-w-6xl border-t border-slate-200 dark:border-zinc-800 px-6 pt-12 pb-10 lg:px-10">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500 dark:text-zinc-400">
           <span>{CLUB_META.brandFull}</span>
           <span>

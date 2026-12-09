@@ -533,8 +533,8 @@ export const ArcList = forwardRef<ArcListRef, ArcListProps>(function ArcList(
           isHorizontal
             ? "justify-center overflow-x-hidden overflow-y-visible"
             : imageSide === "right"
-            ? "justify-end overflow-visible sm:-translate-x-[97px] translate-y-[2px]"
-            : "justify-start overflow-visible sm:translate-x-[97px] translate-y-[2px]"
+            ? "justify-end overflow-visible"
+            : "justify-start overflow-visible"
         } ${
           draggable ? "cursor-grab active:cursor-grabbing" : ""
         }`}

@@ -63,9 +63,9 @@ export const ManifestoBand: React.FC<ManifestoBandProps> = ({ prefersReducedMoti
       </div>
 
       {/* Scroll-Scrubbed Word-by-Word Manifesto */}
-      <div ref={quoteRef} className="mx-auto max-w-5xl px-6 py-20 text-center lg:px-10">
+      <div id="manifesto" ref={quoteRef} className="mx-auto max-w-6xl px-6 py-20 text-center lg:px-10">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#DC143C] dark:text-[#FF476A]">
-          Chapter Manifesto
+          02 · Chapter Manifesto
         </span>
         <blockquote className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] tracking-tight text-slate-950 dark:text-white">
           {MANIFESTO_WORDS.map((word, idx) => (
